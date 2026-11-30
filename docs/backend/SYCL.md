@@ -902,6 +902,8 @@ Pass these via `CXXFLAGS` or add a one-off `#define` to enable a flag on the spo
 
 ## Known Issues
 
+- Scaled `MUL_MAT` and `MUL_MAT_ID` operations created by `ggml_mul_mat_ext` and `ggml_mul_mat_id_ext` run on CPU when either scale source is present. This includes NVFP4 and F8_E4M3 weights, which require a weight scale. Unscaled matmuls still use the existing SYCL kernels. `MUL_MAT_ID` also requires F32 activations for SYCL execution.
+
 - `Split-mode:[row]` is not supported.
 
 - Missed the AOT (Ahead-of-Time) in building.
